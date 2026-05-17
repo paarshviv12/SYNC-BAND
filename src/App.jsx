@@ -310,7 +310,7 @@ export default function App() {
             <h3 className="text-white font-serif text-xl mb-4 tracking-wider font-light">Scan for Mobile</h3>
             <div className="bg-white p-3 rounded-xl">
               <QRCodeSVG 
-                value="https://sync-band-theta.vercel.app/" 
+                value="https://sync-band-theta.vercel.app/?v=latest" 
                 size={180}
                 bgColor={"#ffffff"}
                 fgColor={"#000000"}
