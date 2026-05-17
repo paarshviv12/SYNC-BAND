@@ -305,23 +305,25 @@ export default function App() {
 
       {/* Mobile QR Code Toggle */}
       <div className="fixed bottom-6 right-6 z-[100] flex flex-col items-end pointer-events-auto">
-        {showQR && (
-          <div className="mb-4 p-6 bg-black/80 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl transition-all duration-300 flex flex-col items-center">
-            <h3 className="text-white font-serif text-xl mb-4 tracking-wider font-light">Scan for Mobile</h3>
-            <div className="bg-white p-3 rounded-xl">
-              <QRCodeSVG 
-                value="https://sync-band-theta.vercel.app/?v=latest" 
-                size={180}
-                bgColor={"#ffffff"}
-                fgColor={"#000000"}
-                level={"H"}
-              />
-            </div>
-            <p className="text-gray-400 text-[10px] uppercase tracking-[0.2em] mt-4 font-outfit">
-              Experience SYNC anywhere
-            </p>
+        {/* The Animated QR Panel */}
+        <div 
+          className={`mb-4 p-6 bg-black/80 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col items-center origin-bottom
+            ${showQR ? "opacity-100 translate-y-0 scale-100 pointer-events-auto" : "opacity-0 translate-y-12 scale-90 pointer-events-none"}`}
+        >
+          <h3 className="text-white font-serif text-xl mb-4 tracking-wider font-light">Scan for Mobile</h3>
+          <div className="bg-white p-3 rounded-xl">
+            <QRCodeSVG 
+              value="https://sync-band-theta.vercel.app/?v=latest" 
+              size={180}
+              bgColor={"#ffffff"}
+              fgColor={"#000000"}
+              level={"H"}
+            />
           </div>
-        )}
+          <p className="text-gray-400 text-[10px] uppercase tracking-[0.2em] mt-4 font-outfit">
+            Experience SYNC anywhere
+          </p>
+        </div>
         <button 
           onClick={() => setShowQR(!showQR)}
           className="btn-glass px-6 py-3 flex items-center space-x-3 bg-black/60 hover:bg-black/90 group"
