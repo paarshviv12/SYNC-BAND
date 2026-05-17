@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { QRCodeSVG } from 'qrcode.react';
 import Navbar from "./components/Navbar.jsx";
 import ParticleBackground from "./components/ParticleBackground.jsx";
 import Scene3D from "./components/Scene3D.jsx";
@@ -17,6 +18,8 @@ const SECTIONS = [
 ];
 
 export default function App() {
+  const [showQR, setShowQR] = useState(false);
+  const [showPreorderSuccess, setShowPreorderSuccess] = useState(false);
   const welcomeRef = useRef();
   const fidgetRef = useRef();
   const containerRef = useRef();
@@ -173,9 +176,9 @@ export default function App() {
           <div id="welcome-scrub-target" className="relative w-full h-full min-h-screen flex flex-col items-center justify-center overflow-hidden">
 
             <div ref={welcomeRef} className="text-center space-y-4 z-10 flex flex-col items-center justify-center px-4 w-full">
-              {/* Single, massive, ultra-elegant Title exactly styled like the serif logo in the image! */}
-              <h1 className="text-6xl md:text-[8rem] lg:text-[9.5rem] font-cormorant font-light text-white leading-[0.9] tracking-normal select-none drop-shadow-none">
-                Welcome to the <br className="hidden md:block" /> New Era
+              {/* Single, massive, ultra-thick bold Title! */}
+              <h1 className="text-5xl md:text-[6.5rem] lg:text-[7.5rem] font-archivo uppercase text-white leading-[1.0] tracking-tight select-none drop-shadow-none">
+                Welcome to the <br /> New Era
               </h1>
               <p className="text-gray-600 text-xs md:text-sm font-outfit tracking-[0.25em] uppercase pt-6 opacity-60">
                 [ Scroll to explore wearable intelligence ]
@@ -188,44 +191,32 @@ export default function App() {
         <section 
           id="fidget-section" 
           ref={fidgetRef}
-          className="relative w-full h-screen flex justify-between items-center px-16 pointer-events-none"
+          className="relative w-full min-h-screen md:h-screen flex flex-col md:flex-row justify-between items-center px-6 md:px-16 py-32 md:py-0 pointer-events-none"
         >
-          {/* FLOATING FEATURES (LEFT SIDE) */}
-          <div className="flex flex-col space-y-8 z-10 text-left justify-center h-full pointer-events-auto">
+          {/* FLOATING FEATURES (LEFT SIDE / TOP ON MOBILE) */}
+          <div className="flex flex-col space-y-8 md:space-y-12 z-10 text-center md:text-left justify-start md:justify-center w-full md:w-auto h-auto md:h-full pointer-events-auto">
             <div className="fidget-feature group transition-all duration-300 hover:scale-105">
-              <span className="text-[10px] tracking-[0.2em] text-cyan block mb-1">01 / CONCEPT</span>
-              <h4 className="text-xl md:text-2xl font-serif font-light text-white group-hover:text-cyan transition-colors">Philosophy</h4>
+              <span className="text-[10px] tracking-[0.2em] text-cyan block mb-1">01 / SAFETY</span>
+              <h4 className="text-xl md:text-3xl font-serif font-light text-white group-hover:text-cyan transition-colors">Offline Emergency Mode</h4>
             </div>
             <div className="fidget-feature group transition-all duration-300 hover:scale-105">
-              <span className="text-[10px] tracking-[0.2em] text-cyan block mb-1">02 / CORE</span>
-              <h4 className="text-xl md:text-2xl font-serif font-light text-white group-hover:text-cyan transition-colors">Technology</h4>
-            </div>
-            <div className="fidget-feature group transition-all duration-300 hover:scale-105">
-              <span className="text-[10px] tracking-[0.2em] text-cyan block mb-1">03 / FORM</span>
-              <h4 className="text-xl md:text-2xl font-serif font-light text-white group-hover:text-cyan transition-colors">Design Detail</h4>
+              <span className="text-[10px] tracking-[0.2em] text-cyan block mb-1">02 / STEALTH</span>
+              <h4 className="text-xl md:text-3xl font-serif font-light text-white group-hover:text-cyan transition-colors">Silent Safe Mode</h4>
             </div>
           </div>
 
           {/* Fidget Instructions (Center Bottom Overlay) */}
-          <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 text-center z-10 pointer-events-none animate-pulse">
+          <div className="absolute bottom-12 md:bottom-16 left-1/2 transform -translate-x-1/2 text-center z-10 pointer-events-none animate-pulse w-full">
             <p className="text-[9px] uppercase tracking-[0.3em] text-gray-500 font-light">
               ✦ click and drag to inspect the band ✦
             </p>
           </div>
 
-          {/* FLOATING FEATURES (RIGHT SIDE) */}
-          <div className="flex flex-col space-y-8 z-10 text-right justify-center h-full pointer-events-auto">
+          {/* FLOATING FEATURES (RIGHT SIDE / BOTTOM ON MOBILE) */}
+          <div className="flex flex-col space-y-8 md:space-y-12 z-10 text-center md:text-right justify-end md:justify-center w-full md:w-auto h-auto md:h-full pointer-events-auto mt-64 md:mt-0">
             <div className="fidget-feature group transition-all duration-300 hover:scale-105">
-              <span className="text-[10px] tracking-[0.2em] text-cyan block mb-1">04 / ANATOMY</span>
-              <h4 className="text-xl md:text-2xl font-serif font-light text-white group-hover:text-cyan transition-colors">Technical Specs</h4>
-            </div>
-            <div className="fidget-feature group transition-all duration-300 hover:scale-105">
-              <span className="text-[10px] tracking-[0.2em] text-cyan block mb-1">05 / RESERVE</span>
-              <h4 className="text-xl md:text-2xl font-serif font-light text-white group-hover:text-cyan transition-colors">Pre-order</h4>
-            </div>
-            <div className="fidget-feature group transition-all duration-300 hover:scale-105">
-              <span className="text-[10px] tracking-[0.2em] text-cyan block mb-1">06 / INQUIRE</span>
-              <h4 className="text-xl md:text-2xl font-serif font-light text-white group-hover:text-cyan transition-colors">E-mail</h4>
+              <span className="text-[10px] tracking-[0.2em] text-cyan block mb-1">03 / WELLNESS</span>
+              <h4 className="text-xl md:text-3xl font-serif font-light text-white group-hover:text-cyan transition-colors">Therapy & Mental <br className="hidden md:block" /> Health Integration</h4>
             </div>
           </div>
         </section>
@@ -290,19 +281,80 @@ export default function App() {
               ...software stack
             </div>
 
+            <div className="pt-12 pb-6 text-[10px] md:text-xs text-gray-500 font-outfit uppercase tracking-[0.3em]">
+              Release Date: <span className="text-white">September 18, 2026</span>
+            </div>
+
             {/* Elegant Floating CTAs */}
-            <div className="flex justify-center space-x-6 pt-12">
+            <div className="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-6">
               <button className="btn-glass px-8 py-3 text-xs tracking-widest text-cyan uppercase font-light hover:scale-105 transition-all duration-300">
                 Explore Analytics
               </button>
-              <button className="btn-glass px-8 py-3 text-xs tracking-widest text-white uppercase font-light hover:scale-105 transition-all duration-300">
-                Pre-Order
+              <button 
+                onClick={() => setShowPreorderSuccess(true)}
+                className="btn-glass px-8 py-3 text-xs tracking-widest text-white uppercase font-light hover:scale-105 transition-all duration-300 relative group overflow-hidden"
+              >
+                <span className="relative z-10">Pre-Order Now</span>
+                <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
               </button>
             </div>
           </div>
         </section>
 
       </div>
+
+      {/* Mobile QR Code Toggle */}
+      <div className="fixed bottom-6 right-6 z-[100] flex flex-col items-end pointer-events-auto">
+        {showQR && (
+          <div className="mb-4 p-6 bg-black/80 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl transition-all duration-300 flex flex-col items-center">
+            <h3 className="text-white font-serif text-xl mb-4 tracking-wider font-light">Scan for Mobile</h3>
+            <div className="bg-white p-3 rounded-xl">
+              <QRCodeSVG 
+                value="https://sync-band-theta.vercel.app/" 
+                size={180}
+                bgColor={"#ffffff"}
+                fgColor={"#000000"}
+                level={"H"}
+              />
+            </div>
+            <p className="text-gray-400 text-[10px] uppercase tracking-[0.2em] mt-4 font-outfit">
+              Experience SYNC anywhere
+            </p>
+          </div>
+        )}
+        <button 
+          onClick={() => setShowQR(!showQR)}
+          className="btn-glass px-6 py-3 flex items-center space-x-3 bg-black/60 hover:bg-black/90 group"
+        >
+          <span className="text-xl group-hover:scale-110 transition-transform">📱</span>
+          <span className="text-xs uppercase tracking-widest font-outfit text-white/90">
+            {showQR ? "Close QR" : "View on Phone"}
+          </span>
+        </button>
+      </div>
+
+      {/* Preorder Success Modal */}
+      {showPreorderSuccess && (
+        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm pointer-events-auto transition-all duration-300 opacity-100 px-4">
+          <div className="bg-black/90 border border-white/20 p-8 rounded-2xl max-w-sm w-full text-center shadow-[0_0_50px_rgba(255,255,255,0.1)] transform transition-all scale-100">
+            <h3 className="text-2xl font-serif text-white mb-2 tracking-wide font-light">Pre-Order Successful</h3>
+            <p className="text-[10px] text-gray-400 font-outfit tracking-[0.2em] uppercase mb-8">
+              Welcome to the New Era.
+            </p>
+            <div className="w-12 h-[1px] bg-white/20 mx-auto mb-8"></div>
+            <p className="text-xs text-gray-300 font-sans tracking-wide leading-relaxed font-light mb-8">
+              Your reservation for SYNC has been confirmed. We will notify you at the provided email closer to the release date.
+            </p>
+            <button 
+              onClick={() => setShowPreorderSuccess(false)}
+              className="btn-glass w-full py-3 text-xs tracking-widest text-white uppercase hover:bg-white hover:text-black transition-colors duration-300"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }

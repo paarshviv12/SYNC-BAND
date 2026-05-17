@@ -1,5 +1,5 @@
 /* src/index.css */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Cinzel:wght@300;400;500;600&family=Outfit:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Cinzel:wght@300;400;500;600&family=Outfit:wght@300;400;500&family=Archivo+Black&display=swap');
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
@@ -22,6 +22,10 @@ html, body {
   font-family: 'Cormorant Garamond', serif;
 }
 
+.font-archivo {
+  font-family: 'Archivo Black', sans-serif;
+}
+
 /* Glassmorphism button */
 .btn-glass {
   @apply rounded-full border border-white/20 backdrop-blur-md px-6 py-2 text-sm font-medium transition-all duration-300 ease-out;
@@ -31,4 +35,35 @@ html, body {
 .btn-glass:hover {
   @apply shadow-glow border-white/40;
   background: rgba(255, 255, 255, 0.12);
+}
+
+/* Bulletproof Mobile Navbar Scaling */
+.sync-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (max-width: 768px) {
+  .sync-nav-left {
+    font-size: 2.5vw !important;
+    letter-spacing: 0.1em !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .sync-nav-center {
+    font-size: 6vw !important;
+    letter-spacing: 0.3em !important;
+    padding: 0 4vw !important;
+  }
+  .sync-nav-right {
+    font-size: 2.5vw !important;
+    letter-spacing: 0.1em !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
 }
