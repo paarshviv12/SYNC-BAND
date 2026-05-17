@@ -303,36 +303,40 @@ export default function App() {
 
       </div>
 
-      {/* Mobile QR Code Toggle */}
-      <div className="fixed bottom-6 right-6 z-[100] flex flex-col items-end pointer-events-auto">
-        {/* The Animated QR Panel */}
-        <div 
-          className={`mb-4 p-6 bg-black/80 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col items-center origin-bottom
-            ${showQR ? "opacity-100 translate-y-0 scale-100 pointer-events-auto" : "opacity-0 translate-y-12 scale-90 pointer-events-none"}`}
-        >
-          <h3 className="text-white font-serif text-xl mb-4 tracking-wider font-light">Scan for Mobile</h3>
-          <div className="bg-white p-3 rounded-xl">
+      {/* Full-width Bottom Curtain QR Toggle */}
+      <div 
+        className={`fixed bottom-0 left-0 w-full z-[100] flex flex-col items-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none
+        ${showQR ? "translate-y-0" : "translate-y-[100%]"}`}
+      >
+        {/* The Toggle Button (Sticks out above the curtain!) */}
+        <div className="w-full flex justify-center absolute -top-[72px]">
+          <button 
+            onClick={() => setShowQR(!showQR)}
+            className="btn-glass px-8 py-3 flex items-center space-x-3 bg-black/80 hover:bg-black group pointer-events-auto border-white/30 shadow-[0_0_30px_rgba(0,0,0,0.8)]"
+          >
+            <span className="text-xl group-hover:scale-110 transition-transform duration-300">{showQR ? "✕" : "📱"}</span>
+            <span className="text-xs uppercase tracking-widest font-outfit text-white/90">
+              {showQR ? "Close QR" : "View on Phone"}
+            </span>
+          </button>
+        </div>
+
+        {/* The Full-Width Curtain */}
+        <div className="w-full bg-[#050505]/95 backdrop-blur-3xl border-t border-white/10 shadow-[0_-20px_50px_rgba(0,0,0,0.5)] flex flex-col items-center justify-center pointer-events-auto pt-16 pb-12">
+          <h3 className="text-white font-serif text-2xl md:text-3xl mb-8 tracking-wider font-light">Scan for Mobile Experience</h3>
+          <div className="bg-white p-4 rounded-xl shadow-[0_0_40px_rgba(255,255,255,0.1)] transition-transform duration-500 hover:scale-105">
             <QRCodeSVG 
               value="https://sync-band-theta.vercel.app/?v=latest" 
-              size={180}
+              size={200}
               bgColor={"#ffffff"}
               fgColor={"#000000"}
               level={"H"}
             />
           </div>
-          <p className="text-gray-400 text-[10px] uppercase tracking-[0.2em] mt-4 font-outfit">
-            Experience SYNC anywhere
+          <p className="text-gray-500 text-[10px] uppercase tracking-[0.4em] mt-8 font-outfit">
+            SYNC Wearable Intelligence
           </p>
         </div>
-        <button 
-          onClick={() => setShowQR(!showQR)}
-          className="btn-glass px-6 py-3 flex items-center space-x-3 bg-black/60 hover:bg-black/90 group"
-        >
-          <span className="text-xl group-hover:scale-110 transition-transform">📱</span>
-          <span className="text-xs uppercase tracking-widest font-outfit text-white/90">
-            {showQR ? "Close QR" : "View on Phone"}
-          </span>
-        </button>
       </div>
 
       {/* Preorder Success Modal */}
